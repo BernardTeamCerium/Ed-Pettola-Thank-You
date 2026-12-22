@@ -51,3 +51,58 @@ function pick(i,anim){btns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  btns[i].after(story);story.firstChild.textContent=copy[i];
  if(anim){story.classList.remove('swap');void story.offsetWidth;story.classList.add('swap')}}
 btns.forEach((b,i)=>b.onclick=()=>pick(i,true));pick(0);
+
+// "Tell Me About You": pick a question, answer it on the page. Notes go to Ed by
+// email through FormSubmit, the service edwardpettola.com already uses.
+const asks = document.querySelector('.asks');
+const form = document.querySelector('.note-form');
+const failed = form.querySelector('.failed');
+const sent = document.querySelector('.sent');
+const send = form.querySelector('[type=submit]');
+
+asks.addEventListener('click', (event) => {
+  const card = event.target.closest('button');
+  if (!card) return;
+  const question = card.querySelector('.q').textContent;
+  asks.classList.add('chosen');
+  asks.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === card));
+  document.querySelector('#note-question').textContent = question;
+  form.elements.question.value = question;
+  sent.textContent = '';
+  failed.hidden = true;
+  form.hidden = false;
+  form.elements.message.focus({ preventScroll: true });
+  form.scrollIntoView({ block: 'center' });
+});
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (send.disabled) return;
+  failed.hidden = true;
+  send.disabled = true;
+  send.textContent = 'Sending…';
+  try {
+    const response = await fetch(form.action.replace('.co/', '.co/ajax/'), {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form),
+      signal: AbortSignal.timeout(20000),
+    });
+    const result = await response.json();
+    // FormSubmit answers 200 with success "false" until the address is activated.
+    if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
+    form.reset();
+    form.hidden = true;
+    sent.textContent = 'Thank you. Your note is on its way to me.';
+    sent.focus();
+  } catch (error) {
+    console.warn('Note not sent:', error);
+    const { question, message, name } = form.elements;
+    failed.querySelector('a').href = 'mailto:epettola@alliedelite.com?subject=' +
+      encodeURIComponent(question.value) + '&body=' + encodeURIComponent(message.value + '\n\n' + name.value);
+    failed.hidden = false;
+  } finally {
+    send.disabled = false;
+    send.textContent = 'Send my note';
+  }
+});

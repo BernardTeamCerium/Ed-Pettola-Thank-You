@@ -4,7 +4,7 @@
 <meta name="description" content="Welcome to the family. A personal thank you from Edward Pettola.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v=2"></head><body>
   <header class="header">
     <div class="container">
       <a href="https://edwardpettola.com/" class="logo-wrapper">
@@ -62,11 +62,22 @@
   <h2 class="big">Now, Tell Me About You</h2>
   <p class="lead">Pick one and send me a quick note. I’d love to hear your answer.</p>
   <div class="asks">
-    <a href="mailto:epettola@alliedelite.com?subject=The%20people%20in%20my%20life">Who Are the People (and Pets) in Your Life?<span>Tell me</span></a>
-    <a href="mailto:epettola@alliedelite.com?subject=What%20I%E2%80%99m%20looking%20forward%20to">What Are You Most Looking Forward To?<span>Tell me</span></a>
-    <a href="mailto:epettola@alliedelite.com?subject=My%20perfect%20day%20off">What Does Your Perfect Day Off Look Like?<span>Tell me</span></a>
+    <button type="button" aria-pressed="false" aria-controls="note-form"><span class="q">Who Are the People (and Pets) in Your Life?</span><span class="cta">Tell me</span></button>
+    <button type="button" aria-pressed="false" aria-controls="note-form"><span class="q">What Are You Most Looking Forward To?</span><span class="cta">Tell me</span></button>
+    <button type="button" aria-pressed="false" aria-controls="note-form"><span class="q">What Does Your Perfect Day Off Look Like?</span><span class="cta">Tell me</span></button>
   </div>
-  <p class="note">Please don’t include account or Social Security numbers in an email.</p>
+  <form class="note-form" id="note-form" action="https://formsubmit.co/epettola@alliedelite.com" method="POST" hidden>
+    <input type="hidden" name="_subject" value="A note from your thank you page">
+    <input type="hidden" name="question">
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+    <label class="wide"><span id="note-question">Your note</span><textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+    <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+    <label>Your email<input type="email" name="email" autocomplete="email" required></label>
+    <p class="note wide">Please don’t include account or Social Security numbers.</p>
+    <button class="btn btn-primary btn-lg" type="submit">Send my note</button>
+    <p class="failed wide" role="alert" hidden>Sorry, your note didn’t go through. What you wrote is still here, so please try again, or <a>open it in your email app</a>. You can also write to epettola@alliedelite.com or call 215-262-9379.</p>
+  </form>
+  <p class="sent" role="status" tabindex="-1"></p>
 </div></section>
 
 <section class="touch"><div class="container touch-grid">
@@ -141,4 +152,4 @@
     </div>
   </footer>
 
-<script src="script.js"></script></body></html>
+<script src="script.js?v=2"></script></body></html>
