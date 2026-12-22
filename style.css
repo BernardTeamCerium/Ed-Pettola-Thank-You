@@ -234,6 +234,8 @@ h1, h2 { font-family: var(--ff-heading); font-weight: 600; line-height: 1.2; col
 .video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--radius-lg); box-shadow: 0 30px 70px rgba(4,10,24,.45); background: #000; }
 .play { position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 12px 24px 12px 14px; border: 0; border-radius: 99px; background: var(--clr-gold-mid); color: var(--clr-forest-dark); font: 700 1rem var(--ff-body); cursor: pointer; transition: var(--transition-normal); }
 .play:hover { background: var(--clr-gold-light); }
+/* Sits at the top while playing, clear of the controls and name caption */
+.play.muted { top: 24px; bottom: auto; }
 .play[hidden] { display: none; }
 
 /* Get to know me */
@@ -304,6 +306,8 @@ h2.big { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -1px; }
   .header-call { display: none; }
   .logo-subtext { font-size: .62rem; }
   .play { left: 14px; bottom: 14px; padding: 8px 18px 8px 10px; }
+  .play.muted { top: 10px; left: 10px; bottom: auto; gap: 4px; padding: 8px 12px 8px 6px; font-size: .8rem; }
+  .play.muted svg { width: 20px; height: 20px; }
   .hero::after { height: 90px; } .arcs { height: calc(100% - 90px); }
   .family { min-height: 0; padding: 0; display: block; background: none; }
   .family::before { content: ''; display: block; aspect-ratio: 3/2; background: url('assets/family.jpg') center / cover; }
